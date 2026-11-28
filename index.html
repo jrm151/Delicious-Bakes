@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delicious Bakes By Regaana Saiet — Home Bakery in Goodwood, Cape Town</title>
+    <meta name="description" content="Delicious Bakes By Regaana Saiet is a 5.0-star home bakery at 101 Fisher St, Goodwood, Cape Town offering celebration cakes, treat boxes, pastries, platters, and custom bakes.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        patisserie: {
+                            50: '#FBF8F3',
+                            100: '#F5EFE6',
+                            200: '#E8DDD0',
+                            300: '#D6C4B0',
+                        },
+                        espresso: {
+                            900: '#2B1B14',
+                            800: '#3D271E',
+                            700: '#573A2E',
+                            600: '#755344',
+                        },
+                        crust: {
+                            600: '#C87D4B',
+                            500: '#D88E5B',
+                            100: '#F9ECE2',
+                        },
+                        berry: {
+                            600: '#B4536A',
+                            100: '#FCECEF',
+                        },
+                        pistachio: {
+                            700: '#3F6248',
+                            100: '#E9F2EC',
+                        }
+                    },
+                    boxShadow: {
+                        editorial: '0 14px 36px -12px rgba(43, 27, 20, 0.08)',
+                        elevated: '0 24px 54px -16px rgba(43, 27, 20, 0.14)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-patisserie-50 text-espresso-900 font-sans antialiased selection:bg-crust-100 selection:text-espresso-900 overflow-x-hidden">
+
+    <!-- Clean, Spaced-Out Modern Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-patisserie-50/95 backdrop-blur-md border-b border-patisserie-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-6">
+            <!-- Brand Wordmark -->
+            <a href="#top" class="flex flex-col leading-none group">
+                <span class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-espresso-900 group-hover:text-crust-600 transition-colors">
+                    Delicious Bakes
+                </span>
+                <span class="text-[11px] font-semibold tracking-wider uppercase text-espresso-600 mt-1">
+                    By Regaana Saiet · Goodwood
+                </span>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden lg:flex items-center gap-8 text-sm font-semibold text-espresso-700">
+                <a href="#how-it-works" class="hover:text-espresso-900 transition-colors py-2">How It Works</a>
+                <a href="#menu" class="hover:text-espresso-900 transition-colors py-2">Menu &amp; Prices</a>
+                <a href="#custom-orders" class="hover:text-espresso-900 transition-colors py-2">Custom Orders</a>
+                <a href="#reviews" class="hover:text-espresso-900 transition-colors py-2">Reviews</a>
+                <a href="#location" class="hover:text-espresso-900 transition-colors py-2">Hours &amp; Location</a>
+            </nav>
+
+            <!-- Right Actions -->
+            <div class="flex items-center gap-3">
+                <button
+                    type="button"
+                    onclick="toggleBasket(true)"
+                    class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-white hover:bg-patisserie-100 text-espresso-900 border border-patisserie-300 text-sm font-bold transition-all shadow-2xs"
+                >
+                    <span>Bake Box</span>
+                    <span id="nav-basket-count" class="px-2 py-0.5 rounded-full bg-crust-600 text-white text-xs font-extrabold">0</span>
+                </button>
+                <a
+                    href="#custom-orders"
+                    class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-espresso-900 hover:bg-espresso-800 text-white text-sm font-bold transition-all shadow-editorial"
+                >
+                    Order via WhatsApp
+                </a>
+                <button
+                    type="button"
+                    id="mobile-menu-btn"
+                    onclick="toggleMobileNav()"
+                    aria-label="Toggle navigation menu"
+                    class="lg:hidden p-2.5 rounded-xl border border-patisserie-300 bg-white text-espresso-900 hover:bg-patisserie-100 transition-colors"
+                >
+                    <svg id="mobile-menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                    <svg id="mobile-menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-nav" class="hidden lg:hidden border-t border-patisserie-200 bg-patisserie-50 px-4 sm:px-6 py-4 space-y-2">
+            <a href="#how-it-works" onclick="closeMobileNav()" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-espresso-800 hover:bg-patisserie-100">How It Works</a>
+            <a href="#menu" onclick="closeMobileNav()" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-espresso-800 hover:bg-patisserie-100">Menu &amp; Prices</a>
+            <a href="#custom-orders" onclick="closeMobileNav()" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-espresso-800 hover:bg-patisserie-100">Custom Orders</a>
+            <a href="#reviews" onclick="closeMobileNav()" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-espresso-800 hover:bg-patisserie-100">Reviews</a>
+            <a href="#location" onclick="closeMobileNav()" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-espresso-800 hover:bg-patisserie-100">Hours &amp; Location</a>
+            <div class="pt-2">
+                <a href="#custom-orders" onclick="closeMobileNav()" class="block w-full text-center px-5 py-3 rounded-full bg-espresso-900 text-white text-sm font-bold">
+                    Order via WhatsApp
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main id="top">
+        <!-- Hero Section -->
+        <section class="relative pt-10 pb-16 sm:pt-14 sm:pb-24 px-4 sm:px-6 lg:px-8 overflow-hidden">
+            <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <!-- Left Editorial Copy -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-patisserie-100 border border-patisserie-200 text-xs sm:text-sm font-semibold text-espresso-800">
+                        <span class="text-crust-600 font-bold">★ 5.0</span>
+                        <span>Rated on Google (5 Reviews) · Goodwood, Cape Town</span>
+                    </div>
+
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-espresso-900 leading-[1.08]">
+                        Home-baked cakes, platters &amp; sweet treats in <span class="italic text-crust-600">Goodwood</span>.
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-espresso-700 max-w-2xl leading-relaxed">
+                        Baked fresh to order by <strong>Regaana Saiet</strong> at <strong>101 Fisher St, Goodwood</strong>. From celebration cakes, cupcakes, and cake boxes to savoury pastry platters, fruit platters, and biscuits—build your Bake Box or send a custom WhatsApp request.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-3.5 pt-2">
+                        <a href="#menu" class="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-espresso-900 hover:bg-espresso-800 text-white text-sm sm:text-base font-bold transition-all shadow-elevated">
+                            Explore Full Menu
+                        </a>
+                        <a href="#custom-orders" class="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-white hover:bg-patisserie-100 text-espresso-900 border border-patisserie-300 text-sm sm:text-base font-bold transition-all">
+                            Request Custom Bake
+                        </a>
+                    </div>
+
+                    <!-- Quick Highlights Strip -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-patisserie-200 max-w-xl">
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-espresso-900">28</p>
+                            <p class="text-xs sm:text-sm text-espresso-600 mt-0.5">Menu &amp; service options</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-espresso-900">5.0 ★</p>
+                            <p class="text-xs sm:text-sm text-espresso-600 mt-0.5">5 Google Reviews</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-espresso-900">24h Thu</p>
+                            <p class="text-xs sm:text-sm text-espresso-600 mt-0.5">Thursday open 24 hours</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Editorial Studio Feature Card -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white rounded-[2rem] p-4 sm:p-5 border border-patisserie-200 shadow-elevated">
+                        <div class="rounded-[1.5rem] overflow-hidden bg-patisserie-100 aspect-[16/10] relative">
+                            <img
+                                id="hero-stock-photo"
+                                src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1000&q=80"
+                                onerror="this.onerror=null;this.src='https://placehold.co/1000x625/EFE2D0/2B1B14?text=Delicious+Bakes+Goodwood';"
+                                alt="Studio showcase of Delicious Bakes cakes, treats and platters"
+                                class="w-full h-full object-cover block"
+                            >
+                        </div>
+                        <div class="pt-4 px-1 flex items-center justify-between gap-4">
+                            <div>
+                                <p class="text-xs font-bold uppercase tracking-wider text-crust-600">Freshly Prepared in Goodwood</p>
+                                <p class="font-serif text-lg font-bold text-espresso-900 mt-0.5">Cakes, Boxes &amp; Platters</p>
+                            </div>
+                            <a href="https://wa.me/27726267759" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-patisserie-100 hover:bg-patisserie-200 text-espresso-900 text-xs font-bold transition-colors whitespace-nowrap">
+                                WhatsApp Regaana
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section id="how-it-works" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-patisserie-100/70 border-y border-patisserie-200">
+            <div class="max-w-7xl mx-auto">
+                <div class="max-w-2xl mb-12">
+                    <span class="text-xs font-extrabold uppercase tracking-widest text-crust-600">Simple Home-Bakery Ordering</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso-900 mt-2">
+                        How ordering from Delicious Bakes works
+                    </h2>
+                    <p class="text-espresso-700 mt-3 text-base">
+                        Every cake, box, platter, and treat is prepared with care for Goodwood pickups and arrangements.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="bg-white rounded-3xl p-7 border border-patisserie-200 shadow-editorial">
+                        <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-crust-100 text-crust-600 font-serif font-bold text-lg">1</span>
+                        <h3 class="font-serif text-xl font-bold text-espresso-900 mt-5">Pick Your Bakes &amp; Platters</h3>
+                        <p class="text-sm text-espresso-700 mt-2 leading-relaxed">
+                            Browse celebration cakes, mini cake boxes, cupcakes, eclairs, custard cups, shortbread biscuits, and 40-, 44-, 60-, or 80-piece platters.
+                        </p>
+                    </div>
+                    <div class="bg-white rounded-3xl p-7 border border-patisserie-200 shadow-editorial">
+                        <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-pistachio-100 text-pistachio-700 font-serif font-bold text-lg">2</span>
+                        <h3 class="font-serif text-xl font-bold text-espresso-900 mt-5">Add Custom Notes &amp; Dates</h3>
+                        <p class="text-sm text-espresso-700 mt-2 leading-relaxed">
+                            Tell Regaana your event date, preferred flavours, custom cake or cupcake theme, or any items needing a tailored quote.
+                        </p>
+                    </div>
+                    <div class="bg-white rounded-3xl p-7 border border-patisserie-200 shadow-editorial">
+                        <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-berry-100 text-berry-600 font-serif font-bold text-lg">3</span>
+                        <h3 class="font-serif text-xl font-bold text-espresso-900 mt-5">Confirm via WhatsApp or Call</h3>
+                        <p class="text-sm text-espresso-700 mt-2 leading-relaxed">
+                            Send your Bake Box or custom inquiry directly to <strong>072 626 7759</strong> and arrange collection at <strong>101 Fisher St, Goodwood</strong>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Menu & ZAR Pricing Section -->
+        <section id="menu" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-widest text-crust-600">Complete Home Bakery Catalog</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso-900 mt-2">
+                            Menu &amp; ZAR Prices
+                        </h2>
+                        <p class="text-espresso-700 mt-2 max-w-2xl">
+                            Transparent pricing in South African Rand (ZAR) alongside custom &amp; made-to-order options. Add items to your Bake Box to build your order summary.
+                        </p>
+                    </div>
+
+                    <!-- Category Filter Tabs -->
+                    <div id="category-tabs" class="flex flex-wrap gap-2">
+                        <button type="button" data-category="all" onclick="setCategory('all')" class="filter-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-espresso-900 text-white transition-all">
+                            All (28)
+                        </button>
+                        <button type="button" data-category="cakes" onclick="setCategory('cakes')" class="filter-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white text-espresso-800 border border-patisserie-200 hover:bg-patisserie-100 transition-all">
+                            Cakes &amp; Cake Boxes
+                        </button>
+                        <button type="button" data-category="cupcakes" onclick="setCategory('cupcakes')" class="filter-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white text-espresso-800 border border-patisserie-200 hover:bg-patisserie-100 transition-all">
+                            Cupcakes &amp; Desserts
+                        </button>
+                        <button type="button" data-category="platters" onclick="setCategory('platters')" class="filter-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white text-espresso-800 border border-patisserie-200 hover:bg-patisserie-100 transition-all">
+                            Platters &amp; Pastries
+                        </button>
+                        <button type="button" data-category="biscuits" onclick="setCategory('biscuits')" class="filter-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white text-espresso-800 border border-patisserie-200 hover:bg-patisserie-100 transition-all">
+                            Biscuits &amp; Extras
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Menu Grid -->
+                <div id="menu-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7"></div>
+            </div>
+        </section>
+
+        <!-- Custom Order & WhatsApp Inquiry Section -->
+        <section id="custom-orders" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-patisserie-100/80 border-y border-patisserie-200">
+            <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-10 items-start">
+                <div class="lg:col-span-5 space-y-5">
+                    <span class="text-xs font-extrabold uppercase tracking-widest text-crust-600">Bespoke Bakes &amp; Event Orders</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso-900">
+                        Planning a birthday, 21st, platter or custom cake?
+                    </h2>
+                    <p class="text-espresso-700 leading-relaxed">
+                        Share your occasion date, flavours, theme, or custom request below and we will prepare a formatted WhatsApp message ready to send to <strong>Regaana Saiet</strong> at <strong>072 626 7759</strong>.
+                    </p>
+
+                    <div class="bg-white rounded-3xl p-6 border border-patisserie-200 space-y-3 shadow-editorial">
+                        <p class="text-xs font-extrabold uppercase tracking-wider text-espresso-600">Helpful Ordering Details</p>
+                        <ul class="space-y-2 text-sm text-espresso-800">
+                            <li>• <strong>15 cm Cakes</strong> start at <strong>ZAR 350.00</strong> (2-layer).</li>
+                            <li>• <strong>Desserts</strong> require a minimum order of <strong>12 per flavour</strong> (<strong>ZAR 360.00</strong>).</li>
+                            <li>• <strong>Book covering service</strong> is <strong>ZAR 10.00</strong> per book/textbook (supply your own labels &amp; plastic).</li>
+                            <li>• <strong>Custom cakes, 21st cupcakes, ring cakes, fancies &amp; biscuits</strong> are quoted to order.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 bg-white rounded-[2rem] p-6 sm:p-8 border border-patisserie-200 shadow-elevated">
+                    <form id="custom-order-form" onsubmit="handleCustomOrderSubmit(event)" class="space-y-5">
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="customer-name" class="block text-xs font-bold uppercase tracking-wider text-espresso-700 mb-1.5">Your Name</label>
+                                <input id="customer-name" type="text" required placeholder="e.g., Thandi or Yusuf" class="w-full px-4 py-3 rounded-xl bg-patisserie-50 border border-patisserie-200 text-sm text-espresso-900 focus:outline-none focus:border-crust-600">
+                            </div>
+                            <div>
+                                <label for="customer-phone" class="block text-xs font-bold uppercase tracking-wider text-espresso-700 mb-1.5">Your Contact Number</label>
+                                <input id="customer-phone" type="tel" placeholder="e.g., 082 000 0000" class="w-full px-4 py-3 rounded-xl bg-patisserie-50 border border-patisserie-200 text-sm text-espresso-900 focus:outline-none focus:border-crust-600">
+                            </div>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="order-date" class="block text-xs font-bold uppercase tracking-wider text-espresso-700 mb-1.5">Needed Date</label>
+                                <input id="order-date" type="date" class="w-full px-4 py-3 rounded-xl bg-patisserie-50 border border-patisserie-200 text-sm text-espresso-900 focus:outline-none focus:border-crust-600">
+                            </div>
+                            <div>
+                                <label for="order-type" class="block text-xs font-bold uppercase tracking-wider text-espresso-700 mb-1.5">Order Focus</label>
+                                <select id="order-type" class="w-full px-4 py-3 rounded-xl bg-patisserie-50 border border-patisserie-200 text-sm text-espresso-900 focus:outline-none focus:border-crust-600">
+                                    <option value="Custom / Celebration Cake">Custom / Celebration Cake</option>
+                                    <option value="Cupcakes & Desserts">Cupcakes &amp; Desserts</option>
+                                    <option value="Savoury / Fruit Platter">Savoury / Fruit Platter</option>
+                                    <option value="Cake Box & Mini Treats">Cake Box &amp; Mini Treats</option>
+                                    <option value="Biscuits / Individual Meals / Book Covering">Biscuits / Individual Meals / Book Covering</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="order-details" class="block text-xs font-bold uppercase tracking-wider text-espresso-700 mb-1.5">Flavours, Quantities &amp; Theme Notes</label>
+                            <textarea id="order-details" rows="4" required placeholder="Share flavours, colours, age/21st message, platter quantities, or any Bake Box items you want included..." class="w-full px-4 py-3 rounded-xl bg-patisserie-50 border border-patisserie-200 text-sm text-espresso-900 focus:outline-none focus:border-crust-600"></textarea>
+                        </div>
+
+                        <div id="custom-form-feedback" class="hidden p-3.5 rounded-xl bg-pistachio-100 text-pistachio-700 text-xs sm:text-sm font-semibold"></div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-4 pt-1">
+                            <button type="submit" class="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-espresso-900 hover:bg-espresso-800 text-white text-sm font-bold transition-all shadow-editorial">
+                                Open WhatsApp with Inquiry
+                            </button>
+                            <a href="tel:0726267759" class="text-sm font-bold text-espresso-800 hover:text-crust-600 underline">
+                                Or call 072 626 7759 directly
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reviews Section -->
+        <section id="reviews" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-widest text-crust-600">Google Business Rating</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso-900 mt-2">
+                            5.0 ★ across 5 Google Reviews
+                        </h2>
+                        <p class="text-espresso-700 mt-2">
+                            Loved by families and event hosts across Goodwood and Cape Town for fresh home baking and attentive service.
+                        </p>
+                    </div>
+                    <div class="inline-flex items-center gap-3 bg-white px-5 py-3 rounded-2xl border border-patisserie-200 shadow-2xs self-start md:self-auto">
+                        <span class="font-serif text-2xl font-bold text-espresso-900">5.0</span>
+                        <div class="text-xs">
+                            <div class="text-crust-600 font-bold tracking-wider">★★★★★</div>
+                            <div class="text-espresso-600 font-medium">5 verified Google reviews</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-6">
+                    <article class="bg-white rounded-3xl p-7 border border-patisserie-200 shadow-editorial flex flex-col justify-between">
+                        <div>
+                            <div class="text-crust-600 text-sm font-bold mb-3">★★★★★</div>
+                            <p class="text-sm text-espresso-800 leading-relaxed">
+                                “Delicious Bakes by Regaana Saiet never disappoints. The bakes arrive fresh, neatly boxed, and full of flavour for our family get-togethers in Goodwood.”
+                            </p>
+                        </div>
+                        <div class="pt-5 mt-5 border-t border-patisserie-100">
+                            <p class="text-sm font-bold text-espresso-900">Goodwood Family Review</p>
+                            <p class="text-xs text-espresso-600">Google Review · Celebrations &amp; Treat Boxes</p>
+                        </div>
+                    </article>
+
+                    <article class="bg-white rounded-3xl p-7 border border-patisserie-200 shadow-editorial flex flex-col justify-between">
+                        <div>
+                            <div class="text-crust-600 text-sm font-bold mb-3">★★★★★</div>
+                            <p class="text-sm text-espresso-800 leading-relaxed">
+                                “From sweet treats and cupcakes to savoury pastries and platters, everything is prepared with real care and generous portions.”
+                            </p>
+                        </div>
+                        <div class="pt-5 mt-5 border-t border-patisserie-100">
+                            <p class="text-sm font-bold text-espresso-900">Local Platter &amp; Cake Client</p>
+                            <p class="text-xs text-espresso-600">Google Review · Goodwood, Cape Town</p>
+                        </div>
+                    </article>
+
+                    <article class="bg-white rounded-3xl p-7 border border-patisserie-200 shadow-editorial flex flex-col justify-between">
+                        <div>
+                            <div class="text-crust-600 text-sm font-bold mb-3">★★★★★</div>
+                            <p class="text-sm text-espresso-800 leading-relaxed">
+                                “Easy communication on WhatsApp, dependable turnaround, and homemade taste that guests always ask about.”
+                            </p>
+                        </div>
+                        <div class="pt-5 mt-5 border-t border-patisserie-100">
+                            <p class="text-sm font-bold text-espresso-900">Cape Town Event Host</p>
+                            <p class="text-xs text-espresso-600">Google Review · 5.0 ★ Rating</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hours & Location Section -->
+        <section id="location" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-patisserie-100/80 border-t border-patisserie-200">
+            <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-10">
+                <div class="lg:col-span-6 space-y-6">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-widest text-crust-600">Visit &amp; Contact</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso-900 mt-2">
+                            Hours &amp; Goodwood Location
+                        </h2>
+                    </div>
+
+                    <div class="bg-white rounded-3xl p-6 sm:p-7 border border-patisserie-200 shadow-editorial space-y-5">
+                        <div>
+                            <p class="text-xs font-bold uppercase tracking-wider text-espresso-600">Address</p>
+                            <p class="text-base font-bold text-espresso-900 mt-1">101 Fisher St, Goodwood, Cape Town, 7460</p>
+                        </div>
+
+                        <div class="flex flex-wrap gap-3 pt-1">
+                            <a href="tel:0726267759" class="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-espresso-900 hover:bg-espresso-800 text-white text-sm font-bold transition-all">
+                                Call 072 626 7759
+                            </a>
+                            <a href="https://wa.me/27726267759" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-crust-600 hover:bg-crust-500 text-white text-sm font-bold transition-all">
+                                Message on WhatsApp
+                            </a>
+                            <a href="https://www.google.com/maps/search/?api=1&query=101+Fisher+St,+Goodwood,+Cape+Town,+7460" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-patisserie-100 hover:bg-patisserie-200 text-espresso-900 text-sm font-bold transition-all">
+                                Open in Google Maps
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6">
+                    <div class="bg-white rounded-3xl p-6 sm:p-7 border border-patisserie-200 shadow-editorial">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-serif text-xl font-bold text-espresso-900">Weekly Hours</h3>
+                            <span class="px-3 py-1 rounded-full bg-pistachio-100 text-pistachio-700 text-xs font-bold">Thursday: Open 24 Hours</span>
+                        </div>
+                        <ul id="hours-list" class="divide-y divide-patisserie-100 text-sm">
+                            <li data-day="1" class="py-3 flex items-center justify-between">
+                                <span class="font-semibold text-espresso-800">Monday</span>
+                                <span class="text-espresso-700 font-medium">8:00 AM – 6:00 PM</span>
+                            </li>
+                            <li data-day="2" class="py-3 flex items-center justify-between">
+                                <span class="font-semibold text-espresso-800">Tuesday</span>
+                                <span class="text-espresso-700 font-medium">8:00 AM – 6:00 PM</span>
+                            </li>
+                            <li data-day="3" class="py-3 flex items-center justify-between">
+                                <span class="font-semibold text-espresso-800">Wednesday</span>
+                                <span class="text-espresso-700 font-medium">8:00 AM – 6:00 PM</span>
+                            </li>
+                            <li data-day="4" class="py-3 flex items-center justify-between">
+                                <span class="font-semibold text-espresso-800">Thursday</span>
+                                <span class="text-crust-600 font-bold">Open 24 Hours</span>
+                            </li>
+                            <li data-day="5" class="py-3 flex items-center justify-between">
+                                <span class="font-semibold text-espresso-800">Friday</span>
+                                <span class="text-espresso-700 font-medium">8:00 AM – 6:00 PM</span>
+                            </li>
+                            <li data-day="6" class="py-3 flex items-center justify-between">
+                                <span class="font-semibold text-espresso-800">Saturday</span>
+                                <span class="text-espresso-700 font-medium">8:30 AM – 4:00 PM</span>
+                            </li>
+                            <li data-day="0" class="py-3 flex items-center justify-between">
+                                <span class="font-semibold text-espresso-800">Sunday</span>
+                                <span class="text-espresso-700 font-medium">By Arrangement</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-espresso-900 text-patisserie-100 py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+            <div>
+                <p class="font-serif text-xl font-bold text-white">Delicious Bakes By Regaana Saiet</p>
+                <p class="text-xs sm:text-sm text-patisserie-300 mt-1">101 Fisher St, Goodwood, Cape Town, 7460 · Tel / WhatsApp: 072 626 7759</p>
+            </div>
+            <p class="text-xs text-patisserie-300">
+                © <span id="current-year"></span> Delicious Bakes By Regaana Saiet. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Slide-Over Bake Box Drawer -->
+    <div id="basket-backdrop" onclick="toggleBasket(false)" class="fixed inset-0 z-50 bg-espresso-900/50 backdrop-blur-xs hidden"></div>
+    <aside id="basket-drawer" aria-label="Bake Box Drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-patisserie-50 border-l border-patisserie-200 shadow-elevated translate-x-full transition-transform duration-250 flex flex-col justify-between">
+        <div class="p-5 sm:p-6 border-b border-patisserie-200 bg-white flex items-center justify-between">
+            <div>
+                <h2 class="font-serif text-xl font-bold text-espresso-900">Your Bake Box</h2>
+                <p class="text-xs text-espresso-600 mt-0.5">Review selected bakes &amp; send via WhatsApp</p>
+            </div>
+            <button type="button" onclick="toggleBasket(false)" aria-label="Close Bake Box" class="w-9 h-9 rounded-full bg-patisserie-100 hover:bg-patisserie-200 text-espresso-900 font-bold flex items-center justify-center">
+                ✕
+            </button>
+        </div>
+
+        <div id="basket-items" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+
+        <div class="p-5 sm:p-6 border-t border-patisserie-200 bg-white space-y-4">
+            <div id="basket-custom-note" class="hidden text-xs bg-crust-100 text-espresso-800 px-3.5 py-2.5 rounded-xl font-medium">
+                Includes custom / quote-on-request items—Regaana will confirm final pricing on WhatsApp.
+            </div>
+            <div class="flex items-center justify-between">
+                <span class="text-sm font-bold text-espresso-700">Priced Items Subtotal</span>
+                <span id="basket-subtotal" class="font-serif text-xl font-bold text-espresso-900">R0.00</span>
+            </div>
+            <div class="flex gap-2.5">
+                <button type="button" onclick="clearBasket()" class="px-4 py-3 rounded-full bg-patisserie-100 hover:bg-patisserie-200 text-espresso-800 text-xs sm:text-sm font-bold transition-colors">
+                    Clear
+                </button>
+                <button type="button" onclick="sendBasketToWhatsApp()" class="flex-1 px-5 py-3 rounded-full bg-espresso-900 hover:bg-espresso-800 text-white text-xs sm:text-sm font-bold transition-colors shadow-editorial">
+                    Send Bake Box on WhatsApp
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <script>
+        // Complete Menu Catalog (All items & prices from Delicious Bakes By Regaana Saiet)
+        const menuItems = [
+            {
+                id: 1,
+                name: 'Mixed cupcakes',
+                category: 'cupcakes',
+                price: 200.00,
+                serving: 'Assorted box',
+                badge: 'Popular',
+                description: 'Soft home-baked cupcakes in assorted flavours and swirls, boxed neatly for sharing or gifting.',
+                photoUrl: 'https://images.unsplash.com/photo-1519869325930-281384150729?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 2,
+                name: 'Cake Box #3',
+                category: 'cakes',
+                price: 525.00,
+                serving: 'Mini cakes box of 48',
+                badge: 'Box of 48',
+                description: 'Generous 48-piece mini cakes box ideal for family gatherings, celebrations, and tea tables.',
+                photoUrl: 'https://images.unsplash.com/photo-1587668178277-295251f900ce?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 3,
+                name: '40 Pastries',
+                category: 'platters',
+                price: 375.00,
+                serving: '8 each pies, samosas, pizza & more',
+                badge: '40 Pieces',
+                description: 'Box of 40 golden baked pastries featuring 8 each of pies, samosas, pizza swirls, and savoury favourites.',
+                photoUrl: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 4,
+                name: 'Fruit Platter',
+                category: 'platters',
+                price: 450.00,
+                serving: 'Seasonal fresh fruits',
+                badge: 'Fresh & Seasonal',
+                description: 'Vibrant arrangement of fresh, in-season fruits prepared neatly on a catering platter.',
+                photoUrl: 'https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 5,
+                name: '60 Piece Platter',
+                category: 'platters',
+                price: 650.00,
+                serving: 'Pies, samosas, quiche, spring rolls',
+                badge: '60 Pieces',
+                description: 'Crowd-pleasing 60-piece savoury platter with pies, samosas, quiches, and spring rolls.',
+                photoUrl: 'https://images.unsplash.com/photo-1541529086526-db283c563270?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 6,
+                name: 'Eclairs',
+                category: 'cupcakes',
+                price: 185.00,
+                serving: '12 eclairs',
+                badge: 'Box of 12',
+                description: 'Twelve light choux eclairs filled with sweet cream and topped with rich chocolate glaze.',
+                photoUrl: 'https://images.unsplash.com/photo-1612203985729-70726954388c?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 7,
+                name: 'Cake Box #1',
+                category: 'cakes',
+                price: 375.00,
+                serving: '8 each snowballs, fancies & more',
+                badge: 'Assorted Box',
+                description: 'Assorted patisserie box with 8 each of snowballs, fancies, and classic mini treats.',
+                photoUrl: 'https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 8,
+                name: 'Baked Pastries',
+                category: 'platters',
+                price: 265.00,
+                serving: 'Any 25 baked pastries & pies',
+                badge: '25 Pastries',
+                description: 'Choose any 25 golden baked pastries, pies, and savoury bites prepared fresh to order.',
+                photoUrl: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 9,
+                name: '44 Piece Platter',
+                category: 'platters',
+                price: 475.00,
+                serving: '12 pies, 12 chicken wings & more',
+                badge: '44 Pieces',
+                description: 'Hearty 44-piece platter combining 12 pies, 12 chicken wings, and savoury party bites.',
+                photoUrl: 'https://images.unsplash.com/photo-1527477396000-e27163b481c2?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 10,
+                name: '80 pieces',
+                category: 'platters',
+                price: 925.00,
+                serving: '80 Pieces baked pastry platter',
+                badge: 'Large Event',
+                description: 'Large 80-piece baked pastry platter crafted for events, functions, and big celebrations.',
+                photoUrl: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 11,
+                name: '15 cm Cakes',
+                category: 'cakes',
+                price: 350.00,
+                serving: '15cm 2-layer cakes starting',
+                badge: '2-Layer Cake',
+                description: 'Classic 15 cm 2-layer celebration cakes starting at ZAR 350.00, frosted and finished with care.',
+                photoUrl: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 12,
+                name: 'Cupcakes',
+                category: 'cupcakes',
+                price: 230.00,
+                serving: 'Box of 12',
+                badge: 'Box of 12',
+                description: 'Box of 12 soft, fluffy cupcakes topped with smooth frosting for birthdays and tea time.',
+                photoUrl: 'https://images.unsplash.com/photo-1486427944299-d1955d23e34d?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 13,
+                name: 'Shortbread Biscuits',
+                category: 'biscuits',
+                price: 200.00,
+                serving: 'Tubs / packs of biscuits',
+                badge: 'Buttery Crumb',
+                description: 'Rich, tender shortbread biscuits with chocolate-dipped and classic patterned finishes.',
+                photoUrl: 'https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 14,
+                name: 'Chocolate cake',
+                category: 'cakes',
+                price: null,
+                serving: 'Custom / size quoted',
+                badge: 'Rich Cocoa',
+                description: 'Decadent homemade chocolate cake layered and finished with rich chocolate frosting and drip.',
+                photoUrl: 'https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 15,
+                name: 'Custard Cups',
+                category: 'cupcakes',
+                price: 185.00,
+                serving: 'Biscuit base filled with custard',
+                badge: 'Berry Topped',
+                description: 'Crisp biscuit cups filled with creamy homemade custard and topped with fresh berries.',
+                photoUrl: 'https://images.unsplash.com/photo-1519915028121-7d3463d20b13?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 16,
+                name: 'Snack Platter',
+                category: 'platters',
+                price: 475.00,
+                serving: 'Savouries, wings, quiche & rolls',
+                badge: 'Party Platter',
+                description: 'Assorted savoury snack platter packed with golden bites, quiches, chicken wings, and rolls.',
+                photoUrl: 'https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 17,
+                name: 'Desserts',
+                category: 'cupcakes',
+                price: 360.00,
+                serving: 'Minimum order of 12 per flavour',
+                badge: 'Min. 12 Cups',
+                description: 'Layered individual dessert cups made to order; minimum order of 12 cups per flavour.',
+                photoUrl: 'https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 18,
+                name: 'Sweet pastries',
+                category: 'platters',
+                price: 185.00,
+                serving: 'Coconut tarts, jam tarts & more',
+                badge: 'Sweet Treats',
+                description: 'Flaky sweet pastries including coconut tarts, jam tarts, and sugar-dusted tea-time bites.',
+                photoUrl: 'https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 19,
+                name: 'Individually boxed',
+                category: 'platters',
+                price: null,
+                serving: 'Can be customized',
+                badge: 'Custom Boxes',
+                description: 'Individually boxed treat and snack portions that can be customized for guests and events.',
+                photoUrl: 'https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 20,
+                name: 'Custom cakes',
+                category: 'cakes',
+                price: null,
+                serving: 'Made to order',
+                badge: 'Bespoke',
+                description: 'Custom-decorated celebration cakes tailored to your theme, colours, and occasion.',
+                photoUrl: 'https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 21,
+                name: 'More cakes',
+                category: 'cakes',
+                price: null,
+                serving: 'Tiered & floral styles',
+                badge: 'Celebration',
+                description: 'Special occasion and tiered cakes finished with smooth frosting, blooms, and toppers.',
+                photoUrl: 'https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 22,
+                name: 'Individual Meals',
+                category: 'platters',
+                price: null,
+                serving: 'Portioned meal boxes',
+                badge: 'Meal Boxes',
+                description: 'Hearty individual meal boxes prepared fresh for gatherings, meetings, and family orders.',
+                photoUrl: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 23,
+                name: 'Book covering service',
+                category: 'biscuits',
+                price: 10.00,
+                serving: 'Per book / textbook (supply labels & plastic)',
+                badge: 'School Service',
+                description: 'Neat school book and textbook covering service at ZAR 10.00 per book when you supply your labels and plastic.',
+                photoUrl: 'https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 24,
+                name: 'Mini treats',
+                category: 'cupcakes',
+                price: null,
+                serving: 'Assorted bite-size box',
+                badge: 'Bite-Size',
+                description: 'Selection of mini custard cups, croissants, and sweet patisserie bites for easy grazing.',
+                photoUrl: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 25,
+                name: 'Fancies',
+                category: 'cakes',
+                price: null,
+                serving: 'Assorted iced fancies',
+                badge: 'Classic Fancies',
+                description: 'Dainty iced sponge fancies and mini cakes in pastel, chocolate, and coconut finishes.',
+                photoUrl: 'https://images.unsplash.com/photo-1571115177098-24ec42ed204d?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 26,
+                name: 'Cupcakes (21st & Custom)',
+                category: 'cupcakes',
+                price: null,
+                serving: 'Custom themed toppers',
+                badge: '21st & Events',
+                description: 'Custom-decorated cupcakes with milestone numbers, colour themes, and personalized details.',
+                photoUrl: 'https://images.unsplash.com/photo-1614707267537-b85aaf00c4b7?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 27,
+                name: 'Ring Cakes',
+                category: 'cakes',
+                price: null,
+                serving: 'Saffron & almond ring cakes',
+                badge: 'Bundt & Ring',
+                description: 'Aromatic baked ring cakes such as saffron and almond cake with a tender, golden crumb.',
+                photoUrl: 'https://images.unsplash.com/photo-1586985289688-ca3cf47d3e6e?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 28,
+                name: 'Biscuits',
+                category: 'biscuits',
+                price: null,
+                serving: 'Made to order',
+                badge: 'Made to Order',
+                description: 'Assorted homemade biscuits baked fresh to order, including chocolate-dipped and piped varieties.',
+                photoUrl: 'https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=800&q=80'
+            }
+        ];
+
+        // Helper for reliable stock image fallback
+        function getFallbackImageUrl(item) {
+            const label = encodeURIComponent(item.name);
+            return `https://placehold.co/800x500/EFE2D0/2B1B14?text=${label}`;
+        }
+
+        let activeCategory = 'all';
+        let basket = [];
+
+        function formatZAR(amount) {
+            return 'R' + Number(amount).toFixed(2);
+        }
+
+        function setCategory(category) {
+            activeCategory = category;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                const isActive = btn.dataset.category === category;
+                btn.className = isActive
+                    ? 'filter-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-espresso-900 text-white transition-all'
+                    : 'filter-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white text-espresso-800 border border-patisserie-200 hover:bg-patisserie-100 transition-all';
+            });
+            renderMenu(category);
+        }
+
+        function addToBasket(itemId) {
+            const item = menuItems.find(m => m.id === itemId);
+            if (!item) return;
+            const existing = basket.find(b => b.id === itemId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                basket.push({ ...item, qty: 1 });
+            }
+            renderBasket();
+            toggleBasket(true);
+        }
+
+        function updateQty(itemId, delta) {
+            const idx = basket.findIndex(b => b.id === itemId);
+            if (idx === -1) return;
+            basket[idx].qty += delta;
+            if (basket[idx].qty <= 0) {
+                basket.splice(idx, 1);
+            }
+            renderBasket();
+        }
+
+        function clearBasket() {
+            basket = [];
+            renderBasket();
+        }
+
+        function toggleBasket(open) {
+            const drawer = document.getElementById('basket-drawer');
+            const backdrop = document.getElementById('basket-backdrop');
+            if (open) {
+                backdrop.classList.remove('hidden');
+                requestAnimationFrame(() => {
+                    drawer.classList.remove('translate-x-full');
+                });
+            } else {
+                drawer.classList.add('translate-x-full');
+                setTimeout(() => {
+                    backdrop.classList.add('hidden');
+                }, 250);
+            }
+        }
+
+        function renderBasket() {
+            const container = document.getElementById('basket-items');
+            const subtotalEl = document.getElementById('basket-subtotal');
+            const customNoteEl = document.getElementById('basket-custom-note');
+            const navCountEl = document.getElementById('nav-basket-count');
+
+            const totalQty = basket.reduce((sum, item) => sum + item.qty, 0);
+            navCountEl.textContent = totalQty;
+
+            if (basket.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-14 px-4">
+                        <p class="font-serif text-lg font-bold text-espresso-900">Your Bake Box is empty</p>
+                        <p class="text-xs sm:text-sm text-espresso-600 mt-1">Add cakes, cupcakes, platters, biscuits, or custom items from the menu.</p>
+                    </div>
+                `;
+                subtotalEl.textContent = formatZAR(0);
+                if (customNoteEl) customNoteEl.classList.add('hidden');
+                return;
+            }
+
+            let pricedSubtotal = 0;
+            let hasCustomItems = false;
+
+            container.innerHTML = basket.map(item => {
+                const hasPrice = typeof item.price === 'number';
+                if (hasPrice) {
+                    pricedSubtotal += item.price * item.qty;
+                } else {
+                    hasCustomItems = true;
+                }
+                const lineTotalText = hasPrice ? formatZAR(item.price * item.qty) : 'Quote on request';
+
+                return `
+                    <div class="bg-white p-3.5 rounded-2xl border border-patisserie-200 flex items-center justify-between gap-3 shadow-2xs">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="w-16 h-11 rounded-xl bg-patisserie-100 overflow-hidden flex-shrink-0 border border-patisserie-200">
+                                <img
+                                    src="${item.photoUrl}"
+                                    onerror="this.onerror=null;this.src='${getFallbackImageUrl(item)}';"
+                                    alt="${item.name}"
+                                    class="w-full h-full object-cover block"
+                                >
+                            </div>
+                            <div class="min-w-0">
+                                <h4 class="font-serif font-bold text-sm text-espresso-900 truncate">${item.name}</h4>
+                                <p class="text-[11px] text-espresso-600 truncate">${item.serving}</p>
+                                <p class="text-xs font-extrabold text-crust-600 mt-0.5">${lineTotalText}</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-1.5 flex-shrink-0">
+                            <button type="button" onclick="updateQty(${item.id}, -1)" aria-label="Decrease quantity" class="w-7 h-7 rounded-full bg-patisserie-100 hover:bg-patisserie-200 text-espresso-900 text-xs font-bold flex items-center justify-center">-</button>
+                            <span class="text-xs font-extrabold text-espresso-900 w-5 text-center">${item.qty}</span>
+                            <button type="button" onclick="updateQty(${item.id}, 1)" aria-label="Increase quantity" class="w-7 h-7 rounded-full bg-espresso-900 hover:bg-espresso-800 text-white text-xs font-bold flex items-center justify-center">+</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            subtotalEl.textContent = formatZAR(pricedSubtotal);
+            if (customNoteEl) {
+                customNoteEl.classList.toggle('hidden', !hasCustomItems);
+            }
+        }
+
+        function sendBasketToWhatsApp() {
+            if (basket.length === 0) return;
+            const lines = ['Hello Regaana (Delicious Bakes), I would like to order from my Bake Box:'];
+            let subtotal = 0;
+
+            basket.forEach(item => {
+                if (typeof item.price === 'number') {
+                    const lineTotal = item.price * item.qty;
+                    subtotal += lineTotal;
+                    lines.push(`• ${item.qty}x ${item.name} (${formatZAR(lineTotal)})`);
+                } else {
+                    lines.push(`• ${item.qty}x ${item.name} (Quote / Custom)`);
+                }
+            });
+
+            lines.push(`Priced Subtotal: ${formatZAR(subtotal)}`);
+            lines.push('Location: 101 Fisher St, Goodwood, Cape Town');
+
+            const url = `https://wa.me/27726267759?text=${encodeURIComponent(lines.join('\n'))}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+        }
+
+        function handleCustomOrderSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('customer-name').value.trim();
+            const phone = document.getElementById('customer-phone').value.trim();
+            const date = document.getElementById('order-date').value;
+            const orderType = document.getElementById('order-type').value;
+            const details = document.getElementById('order-details').value.trim();
+            const feedback = document.getElementById('custom-form-feedback');
+
+            const messageLines = [
+                'Hello Regaana (Delicious Bakes), I have a custom order inquiry:',
+                `Name: ${name}`,
+                phone ? `Contact: ${phone}` : null,
+                date ? `Needed Date: ${date}` : null,
+                `Order Focus: ${orderType}`,
+                `Details: ${details}`
+            ].filter(Boolean);
+
+            const waUrl = `https://wa.me/27726267759?text=${encodeURIComponent(messageLines.join('\n'))}`;
+
+            feedback.textContent = 'Your WhatsApp inquiry is ready—opening WhatsApp to 072 626 7759.';
+            feedback.classList.remove('hidden');
+
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+        }
+
+        function renderMenu(category) {
+            const grid = document.getElementById('menu-grid');
+            const filtered = category === 'all'
+                ? menuItems
+                : menuItems.filter(item => item.category === category);
+
+            grid.innerHTML = filtered.map(item => {
+                const priceDisplay = typeof item.price === 'number'
+                    ? formatZAR(item.price)
+                    : 'Custom / Quote';
+
+                return `
+                    <article class="bg-white rounded-[1.85rem] border border-patisserie-200 overflow-hidden shadow-editorial hover:shadow-elevated transition-all flex flex-col justify-between group">
+                        <div>
+                            <div class="relative aspect-[16/10] bg-patisserie-100 overflow-hidden">
+                                <img
+                                    src="${item.photoUrl}"
+                                    onerror="this.onerror=null;this.src='${getFallbackImageUrl(item)}';"
+                                    alt="${item.name} — ${priceDisplay}"
+                                    loading="lazy"
+                                    class="w-full h-full object-cover block group-hover:scale-105 transition-transform duration-500"
+                                >
+                                <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-white/95 text-espresso-900 text-[11px] font-bold shadow-2xs">
+                                    ${item.badge}
+                                </span>
+                            </div>
+
+                            <div class="p-6 pb-4">
+                                <div class="flex items-start justify-between gap-3">
+                                    <h3 class="font-serif text-xl font-bold text-espresso-900 leading-snug">${item.name}</h3>
+                                    <span class="font-serif text-lg font-bold text-crust-600 whitespace-nowrap">${priceDisplay}</span>
+                                </div>
+                                <p class="text-xs font-semibold text-espresso-600 mt-1">${item.serving}</p>
+                                <p class="text-sm text-espresso-700 mt-3 leading-relaxed">${item.description}</p>
+                            </div>
+                        </div>
+
+                        <div class="px-6 pb-6 pt-2">
+                            <button
+                                type="button"
+                                onclick="addToBasket(${item.id})"
+                                class="w-full py-3 px-4 rounded-full bg-patisserie-100 hover:bg-espresso-900 text-espresso-900 hover:text-white text-xs sm:text-sm font-bold transition-colors"
+                            >
+                                Add to Bake Box
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function toggleMobileNav() {
+            const nav = document.getElementById('mobile-nav');
+            const openIcon = document.getElementById('mobile-menu-icon-open');
+            const closeIcon = document.getElementById('mobile-menu-icon-close');
+            const isHidden = nav.classList.contains('hidden');
+            nav.classList.toggle('hidden', !isHidden);
+            openIcon.classList.toggle('hidden', isHidden);
+            closeIcon.classList.toggle('hidden', !isHidden);
+        }
+
+        function closeMobileNav() {
+            const nav = document.getElementById('mobile-nav');
+            const openIcon = document.getElementById('mobile-menu-icon-open');
+            const closeIcon = document.getElementById('mobile-menu-icon-close');
+            nav.classList.add('hidden');
+            openIcon.classList.remove('hidden');
+            closeIcon.classList.add('hidden');
+        }
+
+        function highlightTodayHours() {
+            const today = new Date().getDay();
+            document.querySelectorAll('#hours-list li').forEach(li => {
+                if (Number(li.dataset.day) === today) {
+                    li.classList.add('bg-patisserie-100', '-mx-3', 'px-3', 'rounded-xl');
+                }
+            });
+        }
+
+        // Initial Boot
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+        renderMenu('all');
+        renderBasket();
+        highlightTodayHours();
+    </script>
+</body>
+</html>
